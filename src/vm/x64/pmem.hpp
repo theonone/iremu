@@ -39,6 +39,8 @@ class PhysicalMemory {
     void write64(uint64_t addr, uint64_t value);
     void write(uint64_t addr, const ByteBuffer& data);
 
+    uint8_t* data();
+
     PhysicalMemory(const PhysicalMemory& other) = delete;
     PhysicalMemory& operator=(const PhysicalMemory& other) = delete;
 };

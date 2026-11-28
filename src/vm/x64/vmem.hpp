@@ -1,5 +1,6 @@
 #pragma once
 
+#include <array>
 #include <map>
 
 #include "../../common/bytebuff.hpp"
@@ -58,7 +59,8 @@ class VirtualMemory {
     uint64_t read64(uint64_t vaddr);
     ByteBuffer read(uint64_t vaddr, uint64_t len);
 
-    // fetch methods - TODO
+    // TODO: rewrite properly
+    std::array<uint8_t, 15> fetch15B(uint64_t vaddr);
 
     void write8(uint64_t vaddr, uint8_t value);
     void write16(uint64_t vaddr, uint16_t value);

@@ -1,5 +1,6 @@
 #include "vmem.hpp"
 
+#include <cstring>
 #include <iostream>
 
 #include "../../common/errors.hpp"
@@ -354,6 +355,25 @@ ByteBuffer VirtualMemory::read(uint64_t vaddr, uint64_t len) {
     }
 
     return result;
+}
+
+// since the code segment is loaded whole at once, its pages in physical memory are adjacent. worst
+// case scenario - tail array bytes will be filled with garbage from other areas of code
+std::array<uint8_t, 15> VirtualMemory::fetch15B(uint64_t vaddr) {
+    std::array<uint8_t, 15> arr;
+    auto pg = _findVAlloc(vaddr);
+    if (!(pg.perm & MEM_PERM_X)) {
+        throw MemoryError("Cannot fetch from " + std::to_string(vaddr) +
+                          " - execution not permitted at the corresponding page");
+    }
+
+    uint64_t offset = vaddr - pg.baseVAddr;
+    uint64_t remaining = pg.pages * _pageSize - offset;
+    uint64_t paddr = pg.basePAddr + offset;
+
+    memcpy(arr.data(), _vmState->ram.data() + paddr, std::min(uint64_t(15), remaining));
+
+    return arr;
 }
 
 void VirtualMemory::write8(uint64_t vaddr, uint8_t value) {

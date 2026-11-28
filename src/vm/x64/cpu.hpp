@@ -1,5 +1,6 @@
 #pragma once
 
+#include "decoder.hpp"
 #include "structs.hpp"
 
 class VMState;

@@ -84,3 +84,5 @@ void PhysicalMemory::write64(uint64_t addr, uint64_t value) {
 void PhysicalMemory::write(uint64_t addr, const ByteBuffer& data) {
     std::memcpy(_ram.data() + addr, data.cdata(), data.size());
 }
+
+uint8_t* PhysicalMemory::data() { return _ram.data(); }
